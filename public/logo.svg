@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Placeholder logo: replace this file with your own logo.svg (or update src/components/Logo.tsx) -->
+  <rect width="64" height="64" fill="#16161a"/>
+  <path d="M32 6 54 15v17c0 13-9.5 22-22 26C19.5 54 10 45 10 32V15z" fill="none" stroke="#ff4b1f" stroke-width="3"/>
+  <path d="M21 20h6v9h10v-9h6v24h-6v-9H27v9h-6z" fill="#efefef"/>
+</svg>
