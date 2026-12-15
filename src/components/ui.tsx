@@ -6,7 +6,7 @@ import { Icon } from "./Icon";
 
 /* ---------------- Page frame ---------------- */
 
-export function PageHead({ eyebrow, title, sub, actions }: { eyebrow?: string; title: ReactNode; sub?: ReactNode; actions?: ReactNode }) {
+export function PageHead({ eyebrow, title, sub, actions }: { eyebrow?: ReactNode; title: ReactNode; sub?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="page-head">
       <div className="titles">

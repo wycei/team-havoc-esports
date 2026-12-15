@@ -17,8 +17,7 @@ const MAIN: NavItem[] = [
   { to: "/roster", label: "Roster", icon: "users" },
   { to: "/scrims", label: "Scrim Booking", icon: "calendar" },
   { to: "/results", label: "Scrim Results", icon: "swords" },
-  { to: "/gamedays", label: "Gameday Booking", icon: "calendar" },
-  { to: "/gameday-results", label: "Gameday Results", icon: "trophy" },
+  { to: "/gamedays", label: "Gameday Results", icon: "trophy" },
 ];
 const ANALYTICS: NavItem[] = [
   { to: "/leaderboard", label: "Leaderboard", icon: "chart" },
