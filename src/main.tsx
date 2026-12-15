@@ -1,25 +1,60 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import "./styles.css";
 import { AuthProvider, useAuth } from "./lib/auth";
+import { DataProvider } from "./lib/data";
+import { UiProvider, DataGate } from "./components/ui";
 import { AuthScreen, FullScreenError, FullScreenLoader, GateScreen, RecoveryScreen } from "./pages/Auth";
-import { Brand } from "./components/Logo";
+import { Layout } from "./components/Layout";
+import { Dashboard, Roster, Player, MatchList, Results, Leaderboard, Maps, Opponents, Stratbook, Me, StatsEntry, Admin } from "./pages/AppPages";
 
 function Root() {
-  const { state, logout } = useAuth();
+  const { state } = useAuth();
   if (state.status === "loading") return <FullScreenLoader />;
   if (state.status === "anon") return <AuthScreen notice={state.notice} />;
   if (state.status === "recovery") return <RecoveryScreen />;
   if (state.status === "error") return <FullScreenError message={state.message} />;
-  const p = state.profile;
-  if (p.status !== "approved") return <GateScreen kind={p.status === "pending" ? "pending" : p.status === "denied" ? "denied" : "removed"} />;
+  if (state.profile.status !== "approved") {
+    return <GateScreen kind={state.profile.status === "pending" ? "pending" : state.profile.status === "denied" ? "denied" : "removed"} />;
+  }
   return (
-    <div className="center-screen"><div className="card accent status-card">
-      <Brand /><h1 style={{ fontSize: "2rem" }}>Welcome, {p.ign || p.displayName}</h1>
-      <p className="muted">You're approved{p.accessRole === "admin" ? " as Admin" : ""}. Team pages are being rolled out next.</p>
-      <button className="btn" onClick={() => void logout()}>Log out</button>
-    </div></div>
+    <DataProvider>
+      <UiProvider>
+        <Layout>
+          <DataGate>
+            {() => (
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/roster" element={<Roster />} />
+                <Route path="/player/:id" element={<Player />} />
+                <Route path="/scrims" element={<MatchList kind="scrim" />} />
+                <Route path="/results" element={<Results />} />
+                <Route path="/gamedays" element={<MatchList kind="gameday" />} />
+                <Route path="/gameday-results" element={<Results kind="gameday" />} />
+                <Route path="/leaderboard" element={<Leaderboard />} />
+                <Route path="/maps" element={<Maps />} />
+                <Route path="/opponents" element={<Opponents />} />
+                <Route path="/stratbook" element={<Stratbook />} />
+                <Route path="/me" element={<Me />} />
+                <Route path="/stats-entry" element={<StatsEntry />} />
+                <Route path="/admin" element={<Admin />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            )}
+          </DataGate>
+        </Layout>
+      </UiProvider>
+    </DataProvider>
   );
 }
 
-createRoot(document.getElementById("root")!).render(<StrictMode><AuthProvider><Root /></AuthProvider></StrictMode>);
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <AuthProvider>
+      <BrowserRouter>
+        <Root />
+      </BrowserRouter>
+    </AuthProvider>
+  </StrictMode>
+);
